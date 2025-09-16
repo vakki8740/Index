@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Game Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1c1c1c);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      color: #fff;
+    }
+    .form-container {
+      background: rgba(30, 30, 30, 0.95);
+      border: 1px solid #00ff99;
+      border-radius: 15px;
+      padding: 30px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 0 20px rgba(0, 255, 153, 0.3);
+    }
+    h2 {
+      text-align: center;
+      color: #00ff99;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #00ff99;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      color: #00e6e6;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      border: 1px solid #00ff99;
+      outline: none;
+      background: #1c1c1c;
+      color: #fff;
+      font-size: 16px;
+    }
+    input:focus {
+      border-color: #ffd700;
+      box-shadow: 0 0 10px #ffd700;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #00ff99;
+      border: none;
+      border-radius: 10px;
+      color: #000;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    button:hover {
+      background: #00cc7a;
+      box-shadow: 0 0 12px #00ff99;
+    }
+    .success {
+      text-align: center;
+      margin-top: 15px;
+      color: #00ff99;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>🎮 Enter Game Details</h2>
+    <form id="detailsForm">
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Enter username" required>
+
+      <label for="uid">Game UID</label>
+      <input type="text" id="uid" placeholder="Enter game UID" required>
+
+      <label for="level">Game Level</label>
+      <input type="text" id="level" placeholder="Enter level" required>
+
+      <label for="mobile">Mobile Number</label>
+      <input type="text" id="mobile" placeholder="Enter mobile number" required>
+
+      <button type="submit">Submit ✅</button>
+    </form>
+    <div class="success" id="successMsg"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+    // 🔹 Firebase Config
+    const firebaseConfig = {
+      apiKey: "AIzaSyBGzwLIeQsgkoSd8uHunzBoH_osO9Etu1w",
+      authDomain: "tournament-bot-59b94.firebaseapp.com",
+      databaseURL: "https://tournament-bot-59b94-default-rtdb.firebaseio.com",
+      projectId: "tournament-bot-59b94",
+      storageBucket: "tournament-bot-59b94.firebasestorage.app",
+      messagingSenderId: "366077374761",
+      appId: "1:366077374761:web:7118a0b0cd11b472500738",
+      measurementId: "G-43RL6V2LWJ"
+    };
+
+    // ✅ Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const form = document.getElementById("detailsForm");
+    const successMsg = document.getElementById("successMsg");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      // Get values
+      const username = document.getElementById("username").value;
+      const uid = document.getElementById("uid").value;
+      const level = document.getElementById("level").value;
+      const mobile = document.getElementById("mobile").value;
+
+      // Save to Firebase
+      const newRef = push(ref(db, "gameDetails"));
+      set(newRef, {
+        username,
+        uid,
+        level,
+        mobile
+      })
+      .then(() => {
+        successMsg.innerHTML = "✅ Details submitted successfully!";
+        form.reset();
+      })
+      .catch((error) => {
+        successMsg.innerHTML = "❌ Error: " + error.message;
+      });
+    });
+  </script>
+
+</body>
+</html>
